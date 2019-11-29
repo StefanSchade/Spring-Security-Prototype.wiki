@@ -6,3 +6,35 @@
 :important-caption: :heavy_exclamation_mark:
 :caution-caption: :fire:
 :warning-caption: :warning:
+
+== Starting Scenario
+
+Webapp entry point
+
+/users
+
+allows creation of new users with JSON like and POST
+
+
+[source,json]
+----
+{
+  "firstName": "Max",
+  "lastName": "Muster",
+  "email": "Max.Muster@acme.com",
+  "password": "acme"
+}
+----
+
+response
+
+[source,json]
+----
+{
+    "userId": "xhMccXNGlyKJVZTozfQpNDORlelnC2",
+    "firstName": "Max",
+    "lastName": "Muster",
+    "email": "Max.Muster@acme.com"
+}
+----
+
