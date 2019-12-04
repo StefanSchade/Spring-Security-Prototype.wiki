@@ -7,7 +7,7 @@
 :caution-caption: :fire:
 :warning-caption: :warning:
 
-This is a step-by-step guide through the test
+This is a step-by-step guide through testing the prototype
 
 == Starting the server
 
@@ -15,9 +15,10 @@ start the server with 'mvn spring-boot:run'
 
 == Create User with Postman
 
-POST http://localhost:8080/users/
+For development and testing puropuses the creation of new users is done via a POST to the Rest-Interface http://localhost:8080/users/ (later on this could be extended to a "register new user" feature. 
 
 === Request
+The request contains information typically captured during the process of creating a new user
 
 ==== Body
 [source, JSON]
@@ -31,12 +32,18 @@ POST http://localhost:8080/users/
 ----
 
 ==== Header
+
+It is essential to specify that the payload is in JSON format
+
 |===
 |Key |Value 
 |Content-Type
 |application/javascript
 |===
+
 === Response
+
+As a response, the server replies with the newly created user. The UserID is a random String, the database id is not made public to avoid security issues (it is not possible to "guess" our userID.) the unencrypted password is not stored, so it is not part of the user record.
 
 ==== Body
 [source, JSON]
@@ -55,7 +62,7 @@ n.a.
 
 == Login the User
 
-POST http://localhost:8080/users/login
+Login is confitured to a custom page http://localhost:8080/users/login, it is done via HTTP POST
 
 === Request
 
@@ -77,6 +84,7 @@ POST http://localhost:8080/users/login
 
 
 === Response
+The response contains a token and the public UserId as header information
 
 ==== Body
 
@@ -92,6 +100,36 @@ POST http://localhost:8080/users/login
 |UserID
 |XmRmm4QYqvKRptp2V4pwB504FTkkjU
 |===
+
+== Acessing common resources
+
+An example is the DELETE on http://localhost:8080/users/ 
+As the method is not acctually implmented yet, nothing is deleted.
+
+=== Request
+
+==== Body
+
+==== Header
+|===
+|Key |Value 
+|Content-Type
+|application/javascript
+|Authorization
+|Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJNYXguTXVzdGVyQGFjbWUuY29tIiwiZXhwIjoxNTc2MzI4OTU0fQ.oIj5o1LWy_Qw7AshXDAyf9DgbtmYqwNd05FjTY24cPCelmNROJOUr2NcBulC1QgdTbx73CjiDdEaQn0V8pQ0_Q
+|===
+
+
+=== Response
+
+==== Body
+The test implementation just returns a simple string.
+
+==== Header
+
+
+
+
 
 
 
