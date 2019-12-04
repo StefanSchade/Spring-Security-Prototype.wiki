@@ -7,41 +7,7 @@
 :caution-caption: :fire:
 :warning-caption: :warning:
 
-== Starting Scenario
-
-9fb0e634f8c4a280c6c7518ffbff39b18d48dbdf
-
-
-Webapp entry point
-
-/users
-
-allows creation of new users with JSON like and POST
-
-
-[source,json]
-----
-{
-  "firstName": "Max",
-  "lastName": "Muster",
-  "email": "Max.Muster@acme.com",
-  "password": "acme"
-}
-----
-
-response
-
-[source,json]
-----
-{
-    "userId": "xhMccXNGlyKJVZTozfQpNDORlelnC2",
-    "firstName": "Max",
-    "lastName": "Muster",
-    "email": "Max.Muster@acme.com"
-}
-----
-
-prepared for sercurity by introducing mulit modules sha 19fb08de739af5b126479875cc8ec3d9e2537b55
+== Code Overview
 
 
 
