@@ -129,6 +129,72 @@ The test implementation just returns a simple string.
 
 
 
+== Acessing a specific resource I
+
+One possibility to create user specific feedback (e.g. ask for all projects the currently logged in user may see) is, to use the userId as a part of the path, e.g. GET on http://localhost:8080/users/XmRmm4QYqvKRptp2V4pwB504FTkkjU/
+(the acctual userID has to be updated)
+
+=== Request
+
+==== Body
+
+==== Header
+|===
+|Key |Value 
+|Content-Type
+|application/javascript
+|Authorization
+|Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJNYXguTXVzdGVyQGFjbWUuY29tIiwiZXhwIjoxNTc2MzI4OTU0fQ.oIj5o1LWy_Qw7AshXDAyf9DgbtmYqwNd05FjTY24cPCelmNROJOUr2NcBulC1QgdTbx73CjiDdEaQn0V8pQ0_Q
+|===
+
+
+=== Response
+
+==== Body
+
+{
+    "userId": "XmRmm4QYqvKRptp2V4pwB504FTkkjU",
+    "firstName": "Max",
+    "lastName": "Muster",
+    "email": "Max.Muster@acme.com"
+}
+
+==== Header
+
+
+== Acessing a specific resource II
+
+If one wants to avoid accessing the object via a path variable, it is also possible to identify the logged in user without it. However this requires the controller to mess with the HttpHeader - I a not sure, wether this is advisable. Implementation example is the REST point. GET http://localhost:8080/whoami
+
+=== Request
+
+==== Body
+
+==== Header
+|===
+|Key |Value 
+|Content-Type
+|application/javascript
+|Authorization
+|Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJNYXguTXVzdGVyQGFjbWUuY29tIiwiZXhwIjoxNTc2MzI4OTU0fQ.oIj5o1LWy_Qw7AshXDAyf9DgbtmYqwNd05FjTY24cPCelmNROJOUr2NcBulC1QgdTbx73CjiDdEaQn0V8pQ0_Q
+|===
+
+
+=== Response
+
+==== Body
+
+{
+    "userId": "XmRmm4QYqvKRptp2V4pwB504FTkkjU",
+    "firstName": "Max",
+    "lastName": "Muster",
+    "email": "Max.Muster@acme.com"
+}
+
+==== Header
+
+
+
 
 
 
