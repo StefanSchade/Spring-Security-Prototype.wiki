@@ -7,4 +7,109 @@
 :caution-caption: :fire:
 :warning-caption: :warning:
 
-== Starting Scenario
+This is a step-by-step guide through the test
+
+== Starting the server
+
+start the server with 'mvn spring-boot:run'
+
+== Create User with Postman
+
+POST http://localhost:8080/users/
+
+=== Request
+
+==== Body
+[source, JSON]
+----
+{
+  "firstName": "Max",
+  "lastName": "Muster",
+  "email": "Max.Muster@acme.com",
+  "password": "acme"
+}
+----
+
+==== Header
+n.a.
+
+=== Response
+
+==== Body
+[source, JSON]
+----
+{
+    "userId": "XmRmm4QYqvKRptp2V4pwB504FTkkjU",
+    "firstName": "Max",
+    "lastName": "Muster",
+    "email": "Max.Muster@acme.com"
+}
+----
+
+==== Header
+n.a.
+
+
+== Login the User
+
+POST http://localhost:8080/users/login
+
+=== Request
+
+==== Body
+[source, JSON]
+----
+{
+  "email": "Max.Muster@acme.com",
+  "password": "acme"
+}
+----
+
+==== Header
+n.a.
+
+=== Response
+
+==== Body
+
+
+==== Header
+
+|===
+|Key |Value 
+|Authorization
+|Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJNYXguTXVzdGVyQGFjbWUuY29tIiwiZXhwIjoxNTc2MzI4OTU0fQ.oIj5o1LWy_Qw7AshXDAyf9DgbtmYqwNd05FjTY24cPCelmNROJOUr2NcBulC1QgdTbx73CjiDdEaQn0V8pQ0_Q
+|UserID
+|XmRmm4QYqvKRptp2V4pwB504FTkkjU
+|===
+
+
+
+
+
+
+
+
+
+URL: http://localhost:8080/users/login
+
+
+[source]
+----
+
+----
+
+
+
+
+[source]
+----
+
+----
+
+
+|===
+|Key |Value 
+|Authorization
+|Authorization
+|===
