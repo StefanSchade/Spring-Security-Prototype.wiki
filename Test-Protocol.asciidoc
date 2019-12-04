@@ -31,8 +31,11 @@ POST http://localhost:8080/users/
 ----
 
 ==== Header
-n.a.
-
+|===
+|Key |Value 
+|Content-Type
+|application/javascript
+|===
 === Response
 
 ==== Body
@@ -66,7 +69,12 @@ POST http://localhost:8080/users/login
 ----
 
 ==== Header
-n.a.
+|===
+|Key |Value 
+|Content-Type
+|application/javascript
+|===
+
 
 === Response
 
@@ -77,6 +85,8 @@ n.a.
 
 |===
 |Key |Value 
+|Content-Type
+|application/javascript
 |Authorization
 |Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJNYXguTXVzdGVyQGFjbWUuY29tIiwiZXhwIjoxNTc2MzI4OTU0fQ.oIj5o1LWy_Qw7AshXDAyf9DgbtmYqwNd05FjTY24cPCelmNROJOUr2NcBulC1QgdTbx73CjiDdEaQn0V8pQ0_Q
 |UserID
