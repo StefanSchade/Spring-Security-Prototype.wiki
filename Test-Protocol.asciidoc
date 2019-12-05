@@ -15,7 +15,7 @@ start the server with 'mvn spring-boot:run'
 
 == Create User with Postman
 
-For development and testing puropuses the creation of new users is done via a POST to the Rest-Interface http://localhost:8080/users/ (later on this could be extended to a "register new user" feature. 
+For development and testing puropuses the creation of new users is done via a POST to the Rest-Interface http://localhost:8080/users (later on this could be extended to a "register new user" feature. 
 
 === Request
 The request contains information typically captured during the process of creating a new user
