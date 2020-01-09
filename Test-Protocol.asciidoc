@@ -114,11 +114,11 @@ As the method is not acctually implmented yet, nothing is deleted.
 |===
 |Key |Value 
 |Content-Type
-|application/javascript
 |Authorization
 |Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJNYXguTXVzdGVyQGFjbWUuY29tIiwiZXhwIjoxNTc2MzI4OTU0fQ.oIj5o1LWy_Qw7AshXDAyf9DgbtmYqwNd05FjTY24cPCelmNROJOUr2NcBulC1QgdTbx73CjiDdEaQn0V8pQ0_Q
 |===
 
+In Postman, use the tab Authorisation to enter the Bearer token (w.o. the prefix "Bearer"), then the header will be automatically be constructed.
 
 === Response
 
