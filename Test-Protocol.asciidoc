@@ -38,7 +38,7 @@ It is essential to specify that the payload is in JSON format
 |===
 |Key |Value 
 |Content-Type
-|application/javascript
+|application/json
 |===
 
 === Response
