@@ -1,0 +1,74 @@
+:sectnums:
+:sectlinks:
+
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+
+== Setting up Spring Security
+
+* Choose "Spring Security" in Spring-Starter
+* Lookup Dependency for "Spring Boot Security Starter" in mvnrepository.com
+
+result:
+
+[source, xml]
+------
+<dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+</dependency>
+------
+
+Ommit version information as this is inherrited from parent
+
+The spring application will imediately be secured and not accessible without credentials.
+
+== Encrypt Password
+
+
+In der SpringBootApplication-Klasse wird eine Bean konfiguriert, die für die Password-Verschlüsselung zuständig ist (ggf. später rückbauen)
+
+[source, java]
+-----
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+...
+@Bean
+public BCryptPasswordEncoder bCryptPasswordEncoder() {	
+    return new BCryptPasswordEncoder();
+}
+-----
+
+
+== Websecurity Konfiguration
+
+Java Config in Class https://github.com/StefanSchade/Spring-Security/blob/master/src/main/java/com/example/demospringsecurity/security/WebSecurityConfig.java[WebSecurityConfig]
+
+[source, java]
+-----
+@Configuration
+@EnableWebSecurity 
+-----
+
+
+
+
+
+
+[source, java]
+-----
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+...
+@Bean
+public BCryptPasswordEncoder bCryptPasswordEncoder() {	
+    return new BCryptPasswordEncoder();
+}
+-----
+
+
+
+
+
+
