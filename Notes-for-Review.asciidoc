@@ -65,7 +65,8 @@ Java Config in Class https://github.com/StefanSchade/Spring-Security/blob/master
     }
 -----
 
-
+This configures some of our entry points as public, others as private
+h2-console is made public, but this did not allow access as it is relying on session tracking, which we turned off
 
 [source, java]
 -----
@@ -73,4 +74,22 @@ Java Config in Class https://github.com/StefanSchade/Spring-Security/blob/master
     protected void configure(AuthenticationManagerBuilder auth) throws Exception {
  }
 -----
+
+This sets up the Authentification Manager Builder 
+* Configure encryption method
+* Publish UserDetailsService Interface allows Spring Security to access User Details in our data model
+
+
+[source, java]
+-----
+    public AuthentificationFilter getAuthentificationFilter() throws Exception {
+        final AuthentificationFilter filter = new AuthentificationFilter(authenticationManager());
+        filter.setFilterProcessesUrl("/users/login");
+        return filter;
+    }
+-----
+
+== AuthentificationFilter
+
+https://github.com/StefanSchade/Spring-Security/blob/master/src/main/java/com/example/demospringsecurity/security/AuthentificationFilter.java[AuthentificationFilter]
 
