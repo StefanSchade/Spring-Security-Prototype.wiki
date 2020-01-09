@@ -26,7 +26,7 @@ Ommit version information as this is inherrited from parent
 
 The spring application will imediately be secured and not accessible without credentials.
 
-== Encrypt Password
+== Password Encryption Bean
 
 
 In der SpringBootApplication-Klasse wird eine Bean konfiguriert, die für die Password-Verschlüsselung zuständig ist (ggf. später rückbauen)
@@ -44,7 +44,7 @@ public BCryptPasswordEncoder bCryptPasswordEncoder() {
 
 == Websecurity Konfiguration
 
-Java Config in Class https://github.com/StefanSchade/Spring-Security/blob/master/src/main/java/com/example/demospringsecurity/security/WebSecurityConfig.java[WebSecurityConfig]
+Java Config in Class https://github.com/StefanSchade/Spring-Security/blob/master/src/main/java/com/example/demospringsecurity/security/WebSecurityConfig.java[WebSecurityConfig] with the annotations
 
 [source, java]
 -----
@@ -59,16 +59,18 @@ Java Config in Class https://github.com/StefanSchade/Spring-Security/blob/master
 
 [source, java]
 -----
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+ @Override
+    protected void configure(HttpSecurity http) throws Exception {
 ...
-@Bean
-public BCryptPasswordEncoder bCryptPasswordEncoder() {	
-    return new BCryptPasswordEncoder();
-}
+    }
 -----
 
 
 
-
-
+[source, java]
+-----
+ @Override
+    protected void configure(AuthenticationManagerBuilder auth) throws Exception {
+ }
+-----
 
