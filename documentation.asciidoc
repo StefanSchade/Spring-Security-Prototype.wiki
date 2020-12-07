@@ -31,24 +31,22 @@ The package structure is a bit sloppy as it does not strictly reflects the layer
 |bootstrap
 |initialisation code
 
-| shared
-| utils
+| all
+| shared/utils
 | some utilities to generate random strings
 
 | web
-|model/request
-|HTTP Request Model
-
+| model/request
+| HTTP Request Model
 
 | web
-|model/response
+| model/response
 |
 
 | web
-|web/controller
-|REST controller
-HTTP Request Model
-
+| web/controller
+| REST controller [red]#including security issues#
+ 
 | service
 | web/service
 | service to create users (encrypt passwords, generate random user id) and some services for user lookup
@@ -57,16 +55,15 @@ HTTP Request Model
 | domain
 | persistence model (jpa)
 
-
 | persistence
 | repositories
 | spring repo interface
 
-
-
-
-
 |===
+
+== Spring Security issues
+
+=== REST Adapter `WhoAmIController`
 
 
 
