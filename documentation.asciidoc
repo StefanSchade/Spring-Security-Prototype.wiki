@@ -61,14 +61,57 @@ The package structure is a bit sloppy as it does not strictly reflects the layer
 
 |===
 
+== Process of securing a Spring Boot Applicaton
+
+
+=== Introduce Spring Boot Security Starter in dependencies
+
+Result is all endpoints will be inaccessible without authorization
+
+
+===  Configure 
+
+Result is all endpoints will be inaccessible without authorization
+
+
+
+
+=== Introduce "Spring Boot Security Starter" in dependencies
+
+* Endpoints will become inaccessible
+* Automatically generated password in logfile can be used for browser login (username "user")
+
+=== Password encryption
+
+* Java Config for `BCryptPasswordEncoder` Bean 
+* Autowire it to the service method
+* use it to encrypt the password
+
+
+
 == Spring Security issues
 
 === REST Adapter `WhoAmIController`
 
 
 
-== Ablauf
 
+
+
+[source, xml]
+=====
+  <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt</artifactId>
+            <version>0.9.1</version>
+        </dependency>
+    </dependencies>
+=====
 . abc
 . def
 
