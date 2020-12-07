@@ -1,0 +1,74 @@
+:sectnums:
+:sectlinks:
+
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+== architecture
+
+The simple project uses a layered architecture with the layers
+
+* web
+* service
+* persistence
+
+it makes use of the dto pattern, so the dto representation of the model is used for communication between layers
+
+== package structure
+
+
+|===
+| layer |package |content 
+
+| all
+|dto
+|dto model {set:cellbgcolor:red}
+
+| all
+|bootstrap
+|initialisation code
+
+| shared
+| utils
+| some utilities to generate random strings
+
+| web
+|model/request
+|HTTP Request Model
+
+
+| web
+|model/response
+|HTTP Request Model
+
+| service
+| abc
+| def
+
+| persistence
+| domain
+| persistence model (jpa)
+
+
+| persistence
+| repositories
+| spring repo interface
+
+
+
+
+
+|===
+
+
+
+== Ablauf
+
+. abc
+. def
+
+
+
+
