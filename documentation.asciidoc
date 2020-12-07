@@ -88,6 +88,15 @@ Result is all endpoints will be inaccessible without authorization
 * use it to encrypt the password
 
 
+=== Web Security Config
+
+* Annotations
+  ** @EnableWebSecurity
+
+* Extends `WebSecurityConfigurerAdapter`
+
+Override Config methods
+
 
 == Spring Security issues
 
